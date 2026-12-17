@@ -99,7 +99,7 @@ main{padding:28px 0 60px}
       <dl>
         <dt>Victime</dt><dd>Michka, chat, 4,2 kg. Signe particulier : se prend pour un roi.</dd>
         <dt>Lieu</dt><dd>Domicile de Michka, Nice</dd>
-        <dt>Faits</dt><dd>Michka est enlevé le samedi 19 décembre, vers 20h. Le dimanche au réveil, il est introuvable. Quelques jours plus tard, un colis de rançon est reçu : 15 000 € exigés, avec un appareil photo contenant des « preuves de vie ».</dd>
+        <dt>Faits</dt><dd>Michka a disparu le samedi 19 décembre au soir, vers 20h. Quelques jours plus tard, un colis de rançon est reçu : 15 000 € exigés, avec un appareil photo contenant des « preuves de vie ».</dd>
         <dt>Constatations</dt><dd>Inventaire de la maison réalisé par Christelle. Empreintes relevées sur la scène de crime (scellé A).</dd>
       </dl>
       <p class="alert">Poils retrouvés sur le scotch du carton. Naya : suspecte n° 1.</p>
@@ -107,9 +107,9 @@ main{padding:28px 0 60px}
     <div class="paper">
       <h2>Chronologie connue</h2>
       <ol class="timeline">
-        <li><b>Samedi 19 déc., 18h30</b>Michka est vu pour la dernière fois. La gamelle est pleine.</li>
-        <li><b>Samedi 19 déc., 20h</b>Heure estimée de l'enlèvement. Chacun affirme être ailleurs. Les alibis restent à vérifier.</li>
-        <li><b>Dimanche 20 déc., 7h30</b>Disparition constatée.</li>
+        <li><b>Samedi 19 déc., 19h30</b>Michka est vu pour la dernière fois. La gamelle est pleine.</li>
+        <li><b>Samedi 19 déc., vers 20h</b>Heure estimée de l'enlèvement. Chacun affirme être ailleurs. Les alibis restent à vérifier.</li>
+        <li><b>Dimanche 20 déc., 7h30</b>Disparition signalée.</li>
         <li><b>Quelques jours plus tard</b>Réception du colis de rançon.</li>
       </ol>
       <p class="sub" style="margin:12px 0 0">Prochaine étape : consultez les suspects, puis ouvrez le scellé A (onglet Scellés).</p>
@@ -249,8 +249,8 @@ function alertBox(t){const d=document.createElement('div');d.className='tapetxt'
 /* ---------- suspects ---------- */
 const SUS=[
  ['Mme Ardisson','La voisine','#7a4fb5',"A nourri Michka pendant vos dernières vacances. « Il mange mieux chez moi. »","Au tournoi de scrabble du club, samedi soir."],
- ['Christelle','La mère de Justine','#c0392b',"A peur que Vincent ramène Michka à Paris.","Un puzzle avec Elsa, toute la soirée, à la maison."],
- ['Elsa','La sœur de Justine','#d35400',"« Michka me préfère, c'est évident. »","Un puzzle avec sa mère, toute la soirée, à la maison."],
+ ['Christelle','La mère de Justine','#c0392b',"A peur que Vincent ramène Michka à Paris.","Au cinéma avec Elsa, séance de 20h."],
+ ['Elsa','La sœur de Justine','#d35400',"« Michka me préfère, c'est évident. »","Au cinéma avec sa mère, séance de 20h."],
  ['Mathilde','La sœur de Vincent','#16a085',"Veut un 3ᵉ chat et le répète à tout le monde.","« J'étais pas dans le coin. » (n'a pas voulu en dire plus)"],
  ['Vincent','Le copain de Justine','#2c3e50',"A acheté une caisse de transport la semaine dernière.","Au boulot."],
  ['Sophie','Une proche','#8e44ad',"Voudrait emmener Michka au Paraguay.","« Je faisais mes valises. » Contact laissé au Capitaine : sophie@felimail.fr"],
@@ -269,7 +269,7 @@ const SEALS=[
  {id:'A',t:'Scellé A · Scène de crime',free:1,done:"Autorisation accordée. Ouvrez l'enveloppe A."},
  {id:'B',t:'Scellé B · Perquisitions',q:'Demande de perquisitions : quels suspects ont menti ou caché quelque chose ? Cochez ceux à perquisitionner.',kind:'check',
   hint:"Relisez l'enveloppe A, puis fouillez Félimail et la tablette de Mme Ardisson. Cinq personnes sont dans le viseur.",done:"Perquisitions autorisées. Ouvrez l'enveloppe B."},
- {id:'C',t:'Scellé C · Saisie',q:"Code d'ouverture demandé par le Capitaine (voir sa note dans l'enveloppe B).",kind:'code',h:'2d4a7fk2bd8',
+ {id:'C',t:'Scellé C · Saisie',q:"Code d'ouverture demandé par le Capitaine (voir sa note dans l'enveloppe B).",kind:'code',h:'11rx0jkckb9',
   hint:"Le Capitaine veut l'heure de départ d'un vol, en 4 chiffres. Lequel est encore suspect ?",done:"Code accepté. Ouvrez l'enveloppe C."},
  {id:'D',t:'Scellé D · Laboratoire',q:"Qui n'a toujours pas été innocenté ?",kind:'code',h:'sksrjw4ke6',ph:'Nom du suspect',
   hint:'Barrez tous les humains innocentés. Il reste quelqu\'un à quatre pattes…',done:"Le rapport du labo est arrivé. Ouvrez l'enveloppe D."},
@@ -329,7 +329,7 @@ const HIST=[
  ['Sam. 19, 11:47','jambon blanc est-ce que les chats peuvent en manger'],
  ['Sam. 19, 19:05','scrabble mot avec Z et W'],
  ['Sam. 19, 19:12','club scrabble Nice horaires tournoi'],
- ['Dim. 20, 03:12','commande 1 tonne croquettes'],
+ ['Dim. 20, 03:12','commander 1 tonne de croquettes'],
  ['Dim. 20, 03:17','effacer la localisation d\'une photo'],
  ['Dim. 20, 03:19','faire un colis tout seul'],
  ['Dim. 20, 09:32','pourquoi ma tablette n\'a plus de batterie le matin']
