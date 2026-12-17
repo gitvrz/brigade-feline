@@ -92,14 +92,14 @@ main{padding:28px 0 60px}
 </style>
 <div class="view" id="v-dossier">
   <h1 class="lead">Disparition de Michka</h1>
-  <p class="sub">Rapport initial du Capitaine. Nuit du samedi 19 au dimanche 20 décembre 2026, Nice.</p>
+  <p class="sub">Rapport initial du Capitaine. Soirée du samedi 19 décembre 2026, Nice.</p>
   <div class="grid2">
     <div class="paper rep type">
       <p class="stamp">Dossier n° 2026-MK-15</p>
       <dl>
         <dt>Victime</dt><dd>Michka, chat, 4,2 kg. Signe particulier : se prend pour un roi.</dd>
         <dt>Lieu</dt><dd>Domicile de Michka, Nice</dd>
-        <dt>Faits</dt><dd>Michka est introuvable au réveil, le dimanche 20 décembre. Quelques jours plus tard, un colis de rançon est reçu : 15 000 € exigés, avec un appareil photo contenant des « preuves de vie ».</dd>
+        <dt>Faits</dt><dd>Michka est enlevé le samedi 19 décembre, vers 20h. Le dimanche au réveil, il est introuvable. Quelques jours plus tard, un colis de rançon est reçu : 15 000 € exigés, avec un appareil photo contenant des « preuves de vie ».</dd>
         <dt>Constatations</dt><dd>Inventaire de la maison réalisé par Christelle. Empreintes relevées sur la scène de crime (scellé A).</dd>
       </dl>
       <p class="alert">Poils retrouvés sur le scotch du carton. Naya : suspecte n° 1.</p>
@@ -108,7 +108,7 @@ main{padding:28px 0 60px}
       <h2>Chronologie connue</h2>
       <ol class="timeline">
         <li><b>Samedi 19 déc., 18h30</b>Michka est vu pour la dernière fois. La gamelle est pleine.</li>
-        <li><b>Samedi soir</b>Chacun affirme être ailleurs. Les alibis restent à vérifier.</li>
+        <li><b>Samedi 19 déc., 20h</b>Heure estimée de l'enlèvement. Chacun affirme être ailleurs. Les alibis restent à vérifier.</li>
         <li><b>Dimanche 20 déc., 7h30</b>Disparition constatée.</li>
         <li><b>Quelques jours plus tard</b>Réception du colis de rançon.</li>
       </ol>
@@ -255,7 +255,7 @@ const SUS=[
  ['Vincent','Le copain de Justine','#2c3e50',"A acheté une caisse de transport la semaine dernière.","Au boulot."],
  ['Sophie','Une proche','#8e44ad',"Voudrait emmener Michka au Paraguay.","« Je faisais mes valises. » Contact laissé au Capitaine : sophie@felimail.fr"],
  ['Emanuele','Le pote de Vincent','#27ae60',"Vient d'emménager. « Michka irait trop bien avec mon canapé. »","Chez lui, au milieu des cartons.",true],
- ['Naya','La chienne de Vincent','#b9770e',"Veut un copain. Était sur place cette nuit-là.","« Wouf. »"]
+ ['Naya','La chienne de Vincent','#b9770e',"Veut un copain. Était sur place ce soir-là.","« Wouf. »"]
 ];
 $('susList').innerHTML=SUS.map(([n,r,c,m,a,tt])=>`<article class="card"><div class="top"><div class="av" style="background:${c}">${n.replace('Mme ','')[0]}</div><div><h3>${n}</h3><div class="role">${r}</div></div></div>
 <p><span class="k">Mobile</span>${m}</p><p><span class="k">Alibi déclaré</span>${a}</p>
@@ -329,6 +329,7 @@ const HIST=[
  ['Sam. 19, 11:47','jambon blanc est-ce que les chats peuvent en manger'],
  ['Sam. 19, 19:05','scrabble mot avec Z et W'],
  ['Sam. 19, 19:12','club scrabble Nice horaires tournoi'],
+ ['Dim. 20, 03:12','commande 1 tonne croquettes'],
  ['Dim. 20, 03:17','effacer la localisation d\'une photo'],
  ['Dim. 20, 03:19','faire un colis tout seul'],
  ['Dim. 20, 09:32','pourquoi ma tablette n\'a plus de batterie le matin']
