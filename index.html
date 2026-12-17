@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brigade de Recherche Féline · Portail enquêteurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Special+Elite&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#141414);--card:light-dark(#fff,#1f1f1f);--ink:light-dark(#141414,#efece6);--mute:light-dark(#5d5a55,#a8a39b);--line:light-dark(#d9d4ca,#343434);--red:#d62b1f;--tape:#ffd400;--black:#111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em}
+.type{font-family:'Special Elite',Courier,monospace}
+.hand{font-family:Caveat,cursive;font-size:1.35em;color:#2747a8}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--black);color:#fff;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+input,select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%}
+.hidden{display:none!important}
+.msg{min-height:1.5em;margin-top:8px;font-weight:600}
+.msg.ko{color:var(--red)}.msg.ok{color:#1d8a3a}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.tape{background:repeating-linear-gradient(-45deg,var(--tape) 0 28px,#111 28px 40px);height:14px}
+.tapetxt{background:var(--tape);color:#111;font-weight:800;text-align:center;padding:6px 8px;font-size:14px;letter-spacing:.02em}
+#login{min-height:100vh;display:flex;flex-direction:column;background:#111;color:#eee}
+#login .mid{flex:1;display:grid;place-items:center;padding:32px 16px}
+#login .box{width:min(440px,100%);background:#1c1c1c;border:1px solid #333;border-radius:10px;padding:28px}
+#login h1{font-size:clamp(32px,7vw,48px);color:#fff}
+#login p{color:#bbb}
+#login label{display:block;margin:14px 0 6px;font-weight:600;color:#ddd}
+#login input{background:#111;color:#fff;border-color:#444}
+#login button{margin-top:18px;width:100%;background:var(--red)}
+.badge{display:flex;gap:12px;align-items:center;margin-bottom:18px;color:#bbb;font-size:14px}
+.badge svg{flex:none}
+</style>
+<section id="login">
+  <div class="tape"></div>
+  <div class="mid">
+    <form class="box" id="fLogin" autocomplete="off">
+      <div class="badge"><svg width="46" height="52" viewBox="0 0 46 52"><path d="M23 2 43 9v16c0 13-9 21-20 25C12 46 3 38 3 25V9z" fill="#d62b1f"/><circle cx="16" cy="22" r="3.5" fill="#fff"/><circle cx="30" cy="22" r="3.5" fill="#fff"/><circle cx="11" cy="30" r="3" fill="#fff"/><circle cx="35" cy="30" r="3" fill="#fff"/><ellipse cx="23" cy="35" rx="7" ry="6" fill="#fff"/></svg><span>Brigade de Recherche Féline<br>Antenne de Nice · Accès réservé</span></div>
+      <h1>Portail enquêteurs</h1>
+      <p>Dossier en cours : disparition de Michka. Identifiez-vous pour consulter le dossier.</p>
+      <label for="mat">Matricule</label>
+      <input id="mat" inputmode="numeric">
+      <label for="pwd">Mot de passe</label>
+      <input id="pwd" type="password">
+      <button type="submit">Se connecter</button>
+      <div class="msg ko" id="lMsg"></div>
+    </form>
+  </div>
+  <div class="tapetxt">ZONE D'ENQUÊTE · NE PAS FRANCHIR · ZONE D'ENQUÊTE · NE PAS FRANCHIR</div>
+</section>
+
+<style>
+#app header{background:#111;color:#fff}
+#app header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+#app header b{font-size:18px}
+#app header small{color:#aaa;display:block}
+nav{background:#111;border-top:1px solid #2a2a2a;position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
+nav button{background:transparent;color:#ccc;flex:none;font-weight:600;padding:0 14px}
+nav button.on{background:var(--tape);color:#111}
+main{padding:28px 0 60px}
+.view{display:none}.view.on{display:block}
+.lead{font-size:clamp(30px,5vw,44px);margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 24px;max-width:65ch}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px;box-shadow:0 2px 0 var(--line)}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font-weight:800;padding:4px 12px;transform:rotate(-4deg);font-family:'Special Elite',monospace;font-size:18px}
+.grid2{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+</style>
+<section id="app" class="hidden">
+  <header><div class="wrap"><div><b>Brigade de Recherche Féline</b><small>Connecté : Capitaine · matricule 1712</small></div><button id="logout" style="background:#333">Déconnexion</button></div></header>
+  <nav><div class="wrap" id="tabs"></div></nav>
+  <main><div class="wrap">
+
+<style>
+.rep dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:6px 16px;margin:0}
+.rep dt{color:var(--mute)}.rep dd{margin:0}
+.timeline{list-style:none;padding:0;margin:0;border-left:3px solid var(--ink)}
+.timeline li{padding:0 0 14px 16px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.timeline b{display:block}
+.alert{border-left:6px solid var(--red);background:light-dark(#fdeceb,#2a1615);padding:14px 16px;margin-top:18px;font-weight:600}
+</style>
+<div class="view" id="v-dossier">
+  <h1 class="lead">Disparition de Michka</h1>
+  <p class="sub">Rapport initial du Capitaine. Nuit du samedi 19 au dimanche 20 décembre 2026, Nice.</p>
+  <div class="grid2">
+    <div class="paper rep type">
+      <p class="stamp">Dossier n° 2026-MK-15</p>
+      <dl>
+        <dt>Victime</dt><dd>Michka, chat, 4,2 kg. Signe particulier : se prend pour un roi.</dd>
+        <dt>Lieu</dt><dd>Domicile de Michka, Nice</dd>
+        <dt>Faits</dt><dd>Michka est introuvable au réveil, le dimanche 20 décembre. Quelques jours plus tard, un colis de rançon est reçu : 15 000 € exigés, avec un appareil photo contenant des « preuves de vie ».</dd>
+        <dt>Constatations</dt><dd>Inventaire de la maison réalisé par Christelle. Empreintes relevées sur la scène de crime (scellé A).</dd>
+      </dl>
+      <p class="alert">Poils retrouvés sur le scotch du carton. Naya : suspecte n° 1.</p>
+    </div>
+    <div class="paper">
+      <h2>Chronologie connue</h2>
+      <ol class="timeline">
+        <li><b>Samedi 19 déc., 18h30</b>Michka est vu pour la dernière fois. La gamelle est pleine.</li>
+        <li><b>Samedi soir</b>Chacun affirme être ailleurs. Les alibis restent à vérifier.</li>
+        <li><b>Dimanche 20 déc., 7h30</b>Disparition constatée.</li>
+        <li><b>Quelques jours plus tard</b>Réception du colis de rançon.</li>
+      </ol>
+      <p class="sub" style="margin:12px 0 0">Prochaine étape : consultez les suspects, puis ouvrez le scellé A (onglet Scellés).</p>
+    </div>
+  </div>
+  <div class="paper" style="margin-top:20px">
+    <h2>Pièces numériques saisies</h2>
+    <p style="margin:0 0 8px">Messageries de deux suspectes, récupérées sur réquisition : <a href="https://gitvrz.github.io/felimail/" target="_blank" rel="noopener"><b>Félimail</b></a> (comptes de Mathilde et de Sophie).</p>
+    <p style="margin:0">Tablette retrouvée sur la table de jardin : voir l'onglet <b>Tablette</b>.</p>
+  </div>
+</div>
+
+<style>
+.sus{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card .top{display:flex;gap:12px;align-items:center}
+.av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;flex:none}
+.card h3{margin:0;font-size:20px}
+.card .role{color:var(--mute);font-size:14px}
+.card p{margin:0}
+.card .k{font-size:13px;color:var(--mute);display:block}
+.tt{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;background:var(--bg)}
+.tt .r{margin-left:22px;margin-top:6px}
+.tt b{font-size:13px}
+.cap{font-family:Caveat,cursive;font-size:20px;color:var(--red);transform:rotate(-2deg)}
+</style>
+<div class="view" id="v-suspects">
+  <h1 class="lead">Les suspects</h1>
+  <p class="sub">Huit personnes avaient un mobile ou un accès à Michka. Le Capitaine a noté leurs déclarations.</p>
+  <div class="sus" id="susList"></div>
+</div>
+
+<style>
+.sc{display:grid;gap:16px}
+.seal{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:12px}
+.seal .h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.seal h3{margin:0;font-size:20px}
+.st{font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--line)}
+.st.open{background:#1d8a3a;color:#fff}
+.seal.lock{opacity:.55}
+.checks{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
+.checks label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:10px;min-height:44px;cursor:pointer}
+.checks input{width:20px;height:20px;min-height:0;flex:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row input,.row select{flex:1 1 200px;width:auto}
+.ok-box{background:#1d8a3a;color:#fff;border-radius:6px;padding:14px 16px;font-weight:700}
+.hint{background:none;color:var(--mute);text-decoration:underline;padding:0;min-height:32px;justify-self:start;font-weight:400}
+.hinttxt{color:var(--mute);font-style:italic}
+</style>
+<div class="view" id="v-scelles">
+  <h1 class="lead">Scellés</h1>
+  <p class="sub">Les pièces à conviction sont sous scellés (les enveloppes A à E). N'ouvrez une enveloppe que lorsque le Capitaine l'autorise ici.</p>
+  <div class="sc" id="seals"></div>
+</div>
+
+<style>
+.tab{max-width:760px;margin:0 auto;background:#1b1b1f;border-radius:28px;padding:16px;border:6px solid #2c2c30}
+.scr{background:linear-gradient(160deg,#2b6e5a,#174a3c);border-radius:16px;min-height:480px;color:#fff;padding:22px;position:relative}
+.tlock{display:grid;place-items:center;text-align:center;min-height:440px;gap:10px}
+.tlock .clk{font-size:64px;font-weight:300;line-height:1}
+.tlock input{max-width:260px;background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fff;text-align:center}
+.tlock button{background:#fff;color:#174a3c}
+.apps{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+.apps button{background:none;display:grid;justify-items:center;gap:6px;color:#fff;font-weight:400;font-size:14px;padding:0;height:auto}
+.apps i{width:62px;height:62px;border-radius:16px;display:block;background:var(--c)}
+.apps button.on i{outline:3px solid #fff}
+.pane{background:rgba(0,0,0,.28);border-radius:12px;padding:16px}
+.pane h3{font-size:20px}
+.ph{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+.pol{background:#fff;color:#222;padding:8px 8px 10px;border-radius:2px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.pol .pic{aspect-ratio:1;display:grid;place-items:center;background:var(--g);color:rgba(255,255,255,.9);font-size:13px;text-align:center;padding:8px}
+.pol p{margin:6px 0 0;font-family:Caveat,cursive;font-size:19px;line-height:1.1}
+.pol small{color:#888;font-size:12px}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.hist time{opacity:.75;font-variant-numeric:tabular-nums}
+.note{background:#fff7b0;color:#333;padding:14px 16px;font-family:Caveat,cursive;font-size:22px;line-height:1.25;margin-bottom:12px;white-space:pre-line;transform:rotate(-.5deg)}
+</style>
+<div class="view" id="v-tab">
+  <h1 class="lead">Tablette de Mme Ardisson</h1>
+  <p class="sub">Retrouvée sur la table de jardin, à côté de la maison de Michka.</p>
+  <div class="tab"><div class="scr" id="tabIn"></div></div>
+</div>
+
+<style>
+.conf{background:#fffdf5;color:#222;border:1px solid #d9d1bb;padding:clamp(20px,5vw,44px);max-width:720px;margin:20px auto 0;position:relative}
+.conf h2{font-family:'Special Elite',monospace;font-size:clamp(22px,4vw,30px)}
+.conf p{font-family:Caveat,cursive;font-size:clamp(22px,4.5vw,28px);line-height:1.25;margin:0 0 12px}
+.conf .faim{font-size:clamp(46px,10vw,80px);color:var(--red);line-height:1;font-family:Archivo,sans-serif;font-weight:800}
+.paw{position:absolute;right:24px;bottom:18px;opacity:.85}
+.form{display:grid;gap:14px;max-width:560px}
+.form label{font-weight:600}
+</style>
+<div class="view" id="v-concl">
+  <h1 class="lead">Déposer vos conclusions</h1>
+  <p class="sub">Une seule personne (ou presque) a fait le coup. Réfléchissez bien avant de signer le rapport.</p>
+  <div id="conclIn"></div>
+</div>
+
+  </div></main>
+  <div class="tape"></div>
+</section>
+
+<script>
+{
+const N=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9|]/g,'');
+const H=(s,seed=7)=>{let a=0xdeadbeef^seed,b=0x41c6ce57^seed;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)};
+const ok=(v,h)=>H(N(v))===h;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const KEY='michka-v1';
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- login ---------- */
+let tries=0;
+$('fLogin').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(ok($('mat').value+'|'+$('pwd').value,'2frc4fu7kkp')){S.login=1;save();enter()}
+  else{tries++;$('lMsg').textContent=tries>=3?"Accès refusé. Indice : le Capitaine n'est pas très original avec ses mots de passe…":'Matricule ou mot de passe incorrect.'}
+});
+$('logout').addEventListener('click',()=>{S.login=0;save();$('app').classList.add('hidden');$('login').classList.remove('hidden')});
+
+/* ---------- tabs ---------- */
+const TABS=[['dossier','Dossier'],['suspects','Suspects'],['scelles','Scellés'],['tab','Tablette'],['concl','Conclusions']];
+const show=id=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===id));S.view=id;save();if(id==='concl')renderConcl();scrollTo(0,0)};
+$('tabs').innerHTML=TABS.map(([k,l])=>`<button data-v="${k}">${l}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+function enter(){
+  $('login').classList.add('hidden');$('app').classList.remove('hidden');
+  if(!S.welcomed){S.welcomed=1;save();alertBox('Bienvenue Capitaine. Rappel : votre mot de passe n\'a pas été modifié depuis 847 jours.')}
+  show(S.view||'dossier');
+}
+function alertBox(t){const d=document.createElement('div');d.className='tapetxt';d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9;border-radius:6px;padding:14px';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),6000)}
+
+/* ---------- suspects ---------- */
+const SUS=[
+ ['Mme Ardisson','La voisine','#7a4fb5',"A nourri Michka pendant vos dernières vacances. « Il mange mieux chez moi. »","Au tournoi de scrabble du club, samedi soir."],
+ ['Christelle','La mère de Justine','#c0392b',"Trouve que vous partez trop souvent. « Ce chat est malheureux. »","Au téléphone avec Elsa toute la soirée."],
+ ['Elsa','La sœur de Justine','#d35400',"« Michka me préfère, c'est évident. »","Au téléphone avec sa mère toute la soirée."],
+ ['Mathilde','La sœur de Vincent','#16a085',"Veut un 3ᵉ chat et le répète à tout le monde.","« J'étais pas dans le coin. » (n'a pas voulu en dire plus)"],
+ ['Vincent','Le copain de Justine','#2c3e50',"A acheté une caisse de transport la semaine dernière.","Au boulot."],
+ ['Sophie','Une proche','#8e44ad',"Voudrait emmener Michka au Paraguay.","« Je faisais mes valises. »"],
+ ['Emanuele','Le pote de Vincent','#27ae60',"Vient d'emménager. « Michka irait trop bien avec mon canapé. »","Chez lui, au milieu des cartons.",true],
+ ['Naya','La chienne de Vincent','#b9770e',"Veut un copain. Était sur place cette nuit-là.","« Wouf. »"]
+];
+$('susList').innerHTML=SUS.map(([n,r,c,m,a,tt])=>`<article class="card"><div class="top"><div class="av" style="background:${c}">${n.replace('Mme ','')[0]}</div><div><h3>${n}</h3><div class="role">${r}</div></div></div>
+<p><span class="k">Mobile</span>${m}</p><p><span class="k">Alibi déclaré</span>${a}</p>
+${tt?`<div class="tt"><b>Capture d'un commentaire sous la vidéo « visite de mon nouvel appart » :</b><div><b>@un_ami</b> il te faut un animal de compagnie pour ce nouvel appart</div><div class="r"><b>@emanuele</b> 👀</div></div>`:''}
+${n==='Naya'?'<p class="cap">La suspecte refuse de coopérer.</p>':''}</article>`).join('');
+
+/* ---------- scellés ---------- */
+const PEOPLE=['ardisson','christelle','elsa','mathilde','vincent','sophie','emanuele','naya'];
+const PN={ardisson:'Mme Ardisson',christelle:'Christelle',elsa:'Elsa',mathilde:'Mathilde',vincent:'Vincent',sophie:'Sophie',emanuele:'Emanuele',naya:'Naya'};
+const SEALS=[
+ {id:'A',t:'Scellé A · Scène de crime',free:1,done:"Autorisation accordée. Ouvrez l'enveloppe A."},
+ {id:'B',t:'Scellé B · Perquisitions',q:'Demande de perquisitions : quels suspects ont menti ou caché quelque chose ? Cochez ceux à perquisitionner.',kind:'check',
+  hint:"Relisez l'enveloppe A, puis fouillez Félimail et la tablette de Mme Ardisson. Cinq personnes sont dans le viseur.",done:"Perquisitions autorisées. Ouvrez l'enveloppe B."},
+ {id:'C',t:'Scellé C · Saisie',q:"Code d'ouverture demandé par le Capitaine (voir sa note dans l'enveloppe B).",kind:'code',h:'2d4a7fk2bd8',
+  hint:"Le Capitaine veut l'heure de départ d'un vol, en 4 chiffres. Lequel est encore suspect ?",done:"Code accepté. Ouvrez l'enveloppe C."},
+ {id:'D',t:'Scellé D · Laboratoire',q:"Qui n'a toujours pas été innocenté ?",kind:'code',h:'sksrjw4ke6',ph:'Nom du suspect',
+  hint:'Barrez tous les humains innocentés. Il reste quelqu\'un à quatre pattes…',done:"Le rapport du labo est arrivé. Ouvrez l'enveloppe D."},
+ {id:'E',t:'Scellé E · Pièce finale',q:'Où ont été prises les « preuves de vie » ?',kind:'mcq',opts:[['paris','À Paris, chez Vincent'],['eleveur','À Nice, chez un éleveur'],['asuncion','À Asunción'],['club','Au club de scrabble'],['michka','Chez Michka, à Nice']],ans:'michka',
+  hint:"Transférez les photos de l'appareil sur un téléphone ou un ordinateur et regardez leurs informations (le lieu de prise de vue).",done:"Incroyable… Ouvrez l'enveloppe E."}
+];
+const isOpen=s=>s.free||S['seal'+s.id];
+function renderSeals(){
+  $('seals').innerHTML=SEALS.map((s,i)=>{
+    const prev=i===0||isOpen(SEALS[i-1]);const open=isOpen(s);
+    let body='';
+    if(open)body=`<div class="ok-box">${s.done}</div>`;
+    else if(!prev)body='<p class="hinttxt">Verrouillé : terminez d\'abord le scellé précédent.</p>';
+    else{
+      if(s.kind==='check')body=`<p>${s.q}</p><div class="checks">${PEOPLE.map(p=>`<label><input type="checkbox" value="${p}">${PN[p]}</label>`).join('')}</div>`;
+      if(s.kind==='code')body=`<p>${s.q}</p><div class="row"><input placeholder="${s.ph||'Code'}" aria-label="${s.ph||'Code'}"></div>`;
+      if(s.kind==='mcq')body=`<p>${s.q}</p><div class="row"><select aria-label="Lieu"><option value="">Choisir…</option>${s.opts.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></div>`;
+      body+=`<div class="row"><button data-try="${s.id}">Envoyer au Capitaine</button></div><div class="msg ko"></div><button class="hint" data-hint="${s.id}">Besoin d'un indice ?</button><p class="hinttxt hidden">${s.hint}</p>`;
+    }
+    return `<div class="seal ${!open&&!prev?'lock':''}" data-s="${s.id}"><div class="h"><h3>${s.t}</h3><span class="st ${open?'open':''}">${open?'Ouvert':'Sous scellé'}</span></div>${body}</div>`;
+  }).join('');
+}
+$('seals').addEventListener('click',e=>{
+  const h=e.target.closest('[data-hint]');if(h){h.nextElementSibling.classList.remove('hidden');return}
+  const b=e.target.closest('[data-try]');if(!b)return;
+  const box=b.closest('.seal'),s=SEALS.find(x=>x.id===b.dataset.try),m=box.querySelector('.msg');let good=false;
+  if(s.kind==='check'){
+    const sel=[...box.querySelectorAll('input:checked')].map(i=>i.value);
+    const need=['ardisson','christelle','elsa','mathilde','sophie'];
+    const miss=need.filter(p=>!sel.includes(p)).length;
+    if(sel.includes('naya')){m.textContent="Naya ? Pas tout de suite : son avocat est intraitable. Concentrez-vous sur les humains.";return}
+    good=!miss;if(!good){m.textContent=miss===1?'Il en manque une. Qui d\'autre a menti ?':`Il manque encore ${miss} personnes dans votre demande.`;return}
+  }
+  if(s.kind==='code'){{const v=box.querySelector('input').value;good=ok(v,s.h)||ok(v.replace(/[h:]/gi,''),s.h)};if(!good){m.textContent='Le Capitaine secoue la tête. Ce n\'est pas ça.';return}}
+  if(s.kind==='mcq'){good=box.querySelector('select').value===s.ans;if(!good){m.textContent='Les données de la photo disent autre chose. Regardez-les bien.';return}}
+  S['seal'+s.id]=1;save();renderSeals();
+});
+renderSeals();
+
+/* ---------- tablette ---------- */
+const PH=[
+ ['Ma tortue adorée 🐢','#5b8c3a,#2f5a1c','Juin 2019','Une tortue dans l\'herbe'],
+ ['Michka sur MA chaise','#c98b4a,#7a4a22','Ven. 18 déc.','Michka au jardin'],
+ ['Chut… un peu de jambon 🤫','#e9a0a0,#a85454','Sam. 19 déc., 12:10','Michka et le jambon'],
+ ['Il s\'est endormi sur ma tablette !!','#8a7fb5,#4d4580','Sam. 19 déc., 16:40','Michka sur la tablette'],
+ ['?','#151515,#000','Dim. 20 déc., 03:13','Photo noire, floue']
+];
+const HIST=[
+ ['Ven. 18, 15:02','soupe poireaux pommes de terre recette'],
+ ['Ven. 18, 15:20','faire encadrer une photo souvenir'],
+ ['Sam. 19, 11:47','jambon blanc est-ce que les chats peuvent en manger'],
+ ['Sam. 19, 19:05','scrabble mot avec Z et W'],
+ ['Sam. 19, 19:12','club scrabble Nice horaires tournoi'],
+ ['Dim. 20, 03:12','combien coûte une tonne de croquettes'],
+ ['Dim. 20, 03:14','ouvrir un placard sans pouces'],
+ ['Dim. 20, 03:17','effacer la localisation d\'une photo'],
+ ['Dim. 20, 03:19','faire un colis tout seul'],
+ ['Dim. 20, 03:21','rançon combien c\'est raisonnable'],
+ ['Dim. 20, 09:30','météo Nice dimanche'],
+ ['Dim. 20, 09:32','pourquoi ma tablette n\'a plus de batterie le matin']
+];
+const NOTES=[`Courses :
+- jambon blanc x4 (pour le minou 🤫)
+- cadre photo pour la tortue
+- piles appareil auditif`,`TOURNOI SAMEDI 19/12 · 20h
+Club de scrabble de Cimiez
+Battre Josiane !!!`,`La tablette est encore restée sur leur table de jardin cette nuit…
+Et elle était déchargée ce matin. Bizarre.
+Demander à mon neveu.`];
+let tApp='photos',tFail=0;
+function renderTab(){
+  const el=$('tabIn');
+  if(!S.tab){el.innerHTML=`<div class="tlock"><div><div class="clk">03:12</div><div>dimanche 20 décembre</div></div><p>Bonjour Mme Ardisson<br>Saisissez votre mot de passe</p><input id="tpw" type="password" aria-label="Mot de passe de la tablette"><button id="tGo">Déverrouiller</button><div class="msg" id="tMsg" style="color:#ffd9d6"></div></div>`;return}
+  const apps=[['photos','Photos','#f5b041'],['notes','Notes','#f7dc6f'],['hist','Recherches','#5dade2'],['scrab','Scrabble','#c39bd3']];
+  let p='';
+  if(tApp==='photos')p=`<h3>Photos</h3><div class="ph">${PH.map(([c,g,d,a])=>`<figure class="pol" style="margin:0"><div class="pic" style="--g:linear-gradient(135deg,${g})" role="img" aria-label="${esc(a)}">${esc(a)}</div><p>${esc(c)}</p><small>${d}</small></figure>`).join('')}</div>`;
+  if(tApp==='notes')p=`<h3>Notes</h3>${NOTES.map(n=>`<div class="note">${esc(n)}</div>`).join('')}`;
+  if(tApp==='hist')p=`<h3>Historique de recherche</h3><ul class="hist">${HIST.map(([t,q])=>`<li><time>${t}</time><span>${esc(q)}</span></li>`).join('')}</ul>`;
+  if(tApp==='scrab')p=`<h3>Scrabble</h3><p>Dernière partie en ligne : <b>samedi 19 déc., 18:55</b> contre Josiane. Perdue 298 à 312.</p><p>Message de Josiane : « On se revoit ce soir au tournoi, prépare-toi 😏 »</p>`;
+  el.innerHTML=`<div class="apps">${apps.map(([k,l,c])=>`<button data-a="${k}" class="${tApp===k?'on':''}"><i style="--c:${c}"></i>${l}</button>`).join('')}</div><div class="pane">${p}</div>`;
+}
+$('tabIn').addEventListener('click',e=>{
+  if(e.target.id==='tGo'){if(ok($('tpw').value,'1nrbyk4kevr')){S.tab=1;save();renderTab()}else{tFail++;$('tMsg').textContent=tFail>=3?'Mot de passe incorrect. Indice : pensez à l\'animal que Mme Ardisson regrette tant.':'Mot de passe incorrect.'}}
+  const a=e.target.closest('[data-a]');if(a){tApp=a.dataset.a;renderTab()}
+});
+renderTab();
+
+/* ---------- conclusions ---------- */
+const WRONG={ardisson:"Mme Ardisson a été arrêtée à tort. Elle a raté la finale du tournoi, Josiane exulte.",christelle:"Christelle a été arrêtée à tort. Elle a passé la nuit au poste à se plaindre que le canapé n'était pas aspiré.",elsa:"Elsa a été arrêtée à tort. Elle répète à tout le monde que Michka la préfère quand même.",mathilde:"Mathilde a été arrêtée à tort. Son nouveau chaton a dû passer la nuit seul.",vincent:"Vincent a été arrêté à tort. Il jure qu'il n'a rien fait, et pour une fois c'est vrai.",sophie:"Sophie a été arrêtée à tort. Les bottes sont parties au Paraguay sans elle.",emanuele:"Emanuele a été arrêté à tort. Il a éternué 47 fois pendant sa garde à vue.",naya:"Naya a été arrêtée à tort. Elle a mangé le procès-verbal."};
+function renderConcl(){
+  const el=$('conclIn');
+  if(!S.sealE){el.innerHTML='<div class="paper"><p class="hinttxt" style="margin:0">Le Capitaine n\'acceptera vos conclusions qu\'une fois tous les scellés ouverts.</p></div>';return}
+  if(S.win){el.innerHTML=`<div class="conf"><h2>Déclaration de Michka</h2><p>Oui, c'est moi.</p><p>J'ai fait le carton. J'ai découpé les lettres. J'ai pris les photos (essayez, vous, sans pouces).</p><p>Pourquoi ?</p><div class="faim">J'AVAIS FAIM.</div><p style="margin-top:16px">Une gamelle à moitié pleine, c'est une gamelle à moitié vide. 15 000 € de croquettes, c'est le minimum syndical.</p><p>Je ne regrette rien. Sauf peut-être le jambon de Mme Ardisson.</p><p>Affaire classée. Maintenant, remplissez ma gamelle.</p><p>— Michka</p><svg class="paw" width="64" height="64" viewBox="0 0 46 46"><circle cx="13" cy="14" r="5" fill="#d62b1f"/><circle cx="33" cy="14" r="5" fill="#d62b1f"/><circle cx="6" cy="25" r="4.4" fill="#d62b1f"/><circle cx="40" cy="25" r="4.4" fill="#d62b1f"/><ellipse cx="23" cy="31" rx="10" ry="8.5" fill="#d62b1f"/></svg></div><p style="text-align:center;margin-top:18px"><span class="stamp">Affaire classée</span></p>`;return}
+  el.innerHTML=`<form class="form paper" id="fC"><label for="cc">Le ou la coupable</label><select id="cc"><option value="">Choisir…</option>${PEOPLE.map(p=>`<option value="${p}">${PN[p]}</option>`).join('')}<option value="michka">Michka</option></select>
+  <label for="cm">Le mobile</label><select id="cm"><option value="">Choisir…</option><option value="jal">La jalousie</option><option value="voy">Partir en voyage</option><option value="adop">Adopter un chat</option><option value="faim">La faim</option><option value="ven">La vengeance</option></select>
+  <label for="cs">Le montant de la rançon (en €)</label><input id="cs" inputmode="numeric"><button type="submit">Signer le rapport</button><div class="msg ko" id="cMsg"></div></form>`;
+}
+$('conclIn').addEventListener('submit',e=>{
+  e.preventDefault();const c=$('cc').value,m=$('cm').value,s=N($('cs').value);
+  if(!c||!m||!s){$('cMsg').textContent='Le rapport est incomplet.';return}
+  if(c!=='michka'){$('cMsg').textContent=WRONG[c];return}
+  if(m!=='faim'){$('cMsg').textContent='Bonne coupable… mais ce n\'est pas son mobile. Relisez la commande.';return}
+  if(s!=='15000'){$('cMsg').textContent='Bonne coupable, bon mobile… mais le montant ne colle pas.';return}
+  S.win=1;save();renderConcl();
+});
+renderConcl();
+
+if(S.login)enter();
+}
+</script>
+</body>
+</html>
