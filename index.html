@@ -92,7 +92,7 @@ main{padding:28px 0 60px}
 </style>
 <div class="view" id="v-dossier">
   <h1 class="lead">Disparition de Michka</h1>
-  <p class="sub">Rapport initial du Capitaine. Soirée du samedi 19 décembre 2026, Nice.</p>
+  <p class="sub">Rapport initial du Capitaine. Samedi 19 décembre 2026, Nice.</p>
   <div class="grid2">
     <div class="paper rep type">
       <p class="stamp">Dossier n° 2026-MK-15</p>
@@ -107,7 +107,7 @@ main{padding:28px 0 60px}
     <div class="paper">
       <h2>Chronologie connue</h2>
       <ol class="timeline">
-        <li><b>Samedi 19 déc., 19h30</b>Christelle voit Michka pour la dernière fois, avant de partir au cinéma. La gamelle est vide.</li>
+        <li><b>Samedi 19 déc., 19h30</b>Christelle voit Michka pour la dernière fois, avant de partir au cinéma. La gamelle est pleine.</li>
         <li><b>Samedi 19 déc., vers 20h</b>Heure estimée de l'enlèvement. Chacun affirme être ailleurs. Les alibis restent à vérifier.</li>
         <li><b>Dimanche 20 déc., 7h30</b>Disparition signalée.</li>
         <li><b>Quelques jours plus tard</b>Réception du colis de rançon.</li>
@@ -255,7 +255,7 @@ const SUS=[
  ['Vincent','Le copain de Justine','#2c3e50',"A acheté une caisse de transport la semaine dernière.","Au boulot."],
  ['Sophie','Une proche','#8e44ad',"Voudrait emmener Michka au Paraguay.","« Je faisais mes valises. » Contact laissé au Capitaine : sophie@felimail.fr"],
  ['Emanuele','Le pote de Vincent','#27ae60',"Vient d'emménager. « Michka irait trop bien avec mon canapé. »","Chez lui, au milieu des cartons.",true],
- ['Naya','La chienne de Vincent','#b9770e',"Veut un copain. Des traces de pas ont été relevées sur les lieux.","« Wouf. »"]
+ ['Naya','La chienne de Vincent','#b9770e',"Veut un copain. Des poils et des traces de pattes retrouvés sur les lieux.","« Wouf. »"]
 ];
 $('susList').innerHTML=SUS.map(([n,r,c,m,a,tt])=>`<article class="card"><div class="top"><div class="av" style="background:${c}">${n.replace('Mme ','')[0]}</div><div><h3>${n}</h3><div class="role">${r}</div></div></div>
 <p><span class="k">Mobile</span>${m}</p><p><span class="k">Alibi déclaré</span>${a}</p>
@@ -274,7 +274,7 @@ const SEALS=[
  {id:'D',t:'Scellé D · Laboratoire',q:"Qui n'a toujours pas été innocenté ?",kind:'code',h:'sksrjw4ke6',ph:'Nom du suspect',
   hint:'Barrez tous les humains innocentés. Il reste quelqu\'un à quatre pattes…',done:"Le rapport du labo est arrivé. Ouvrez l'enveloppe D. Des recherches effacées ont aussi été récupérées sur la tablette de Mme Ardisson."},
  {id:'E',t:'Scellé E · Pièce finale',q:'Où ont été prises les « preuves de vie » ?',kind:'mcq',opts:[['paris','À Paris, chez Vincent'],['eleveur','À Nice, chez un éleveur'],['asuncion','À Asunción'],['club','Au club de scrabble'],['michka','Chez Michka, à Nice']],ans:'michka',
-  hint:`Transférez une photo de l'appareil par câble, lecteur SD ou AirDrop (pas par WhatsApp, qui efface le lieu), puis cherchez où elle a été prise :<br><br><b>iPhone :</b> dans l'appli Photos, ouvrez la photo et glissez vers le haut : une carte s'affiche.<br><b>Android :</b> dans Google Photos, ouvrez la photo, menu ⋮ puis « Détails ».<br><b>Windows :</b> clic droit sur la photo, Propriétés, onglet Détails, rubrique GPS. Recopiez les coordonnées dans Google Maps au format 48°51'29.9"N 2°17'40.2"E.<br><b>Mac :</b> ouvrez la photo dans Aperçu, puis Outils, Afficher l'inspecteur, onglet GPS.`,done:"Incroyable… Ouvrez l'enveloppe E."}
+  hint:`Les photos gardent en mémoire l'endroit où elles ont été prises. Pour le voir :<br><br>1. Transférez une photo de l'appareil sur un téléphone ou un ordinateur (câble, lecteur de carte SD ou AirDrop ; pas par WhatsApp, qui efface le lieu).<br>2. <b>iPhone :</b> appli Photos, ouvrez la photo et faites glisser vers le haut (ou touchez ⓘ) : une carte s'affiche.<br>3. <b>Android :</b> Google Photos, ouvrez la photo, menu ⋮ puis « Détails ».<br>4. <b>Windows :</b> clic droit, « Propriétés », onglet « Détails », rubrique « GPS ». Recopiez la latitude et la longitude dans Google Maps sous la forme 48°51'29.9"N 2°17'40.2"E.<br>5. <b>Mac :</b> ouvrez la photo dans Aperçu, menu Outils puis « Afficher l'inspecteur », onglet ⓘ puis « GPS ».`,done:"Incroyable… Ouvrez l'enveloppe E."}
 ];
 const isOpen=s=>s.free||S['seal'+s.id];
 function renderSeals(){
@@ -326,6 +326,7 @@ const PH=[
 ];
 const HIST=[
  ['Ven. 18, 15:02','soupe poireaux pommes de terre recette'],
+ ['Ven. 18, 15:20','faire encadrer une photo souvenir'],
  ['Sam. 19, 11:47','jambon blanc est-ce que les chats peuvent en manger'],
  ['Sam. 19, 19:05','scrabble mot avec Z et W'],
  ['Sam. 19, 19:12','club scrabble Nice horaires tournoi'],
