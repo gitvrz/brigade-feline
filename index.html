@@ -383,8 +383,8 @@ const HIST=[
  ['Sam. 19, 19:05','scrabble mot avec Z et W'],
  ['Sam. 19, 19:12','club scrabble Nice horaires tournoi'],
  ['Dim. 20, 03:12','commander 1 tonne de croquettes'],
- ['Dim. 20, 03:14','comment ouvrir placard sans pouce'],
- ['Dim. 20, 03:15','1.5 tonnes croquette en euros'],
+ ['Dim. 20, 03:14','comment ouvrir placard sans pouce',1],
+ ['Dim. 20, 03:15','1.5 tonnes croquette en euros',1],
  ['Dim. 20, 03:17','effacer la localisation d\'une photo'],
  ['Dim. 20, 03:19','faire un colis tout seul'],
  ['Dim. 20, 09:32','pourquoi ma tablette n\'a plus de batterie le matin']
@@ -405,7 +405,7 @@ function renderTab(){
   let p='';
   if(tApp==='photos')p=`<h3>Photos</h3><div class="ph">${PH.map(([c,g,d,a])=>`<figure class="pol" style="margin:0"><img class="pic" src="${g}" alt="${esc(a)}"><p>${esc(c)}</p><small>${d}</small></figure>`).join('')}</div>`;
   if(tApp==='notes')p=`<h3>Notes</h3>${NOTES.map(n=>`<div class="note">${esc(n)}</div>`).join('')}`;
-  if(tApp==='hist')p=`<h3>Historique de recherche</h3><ul class="hist">${HIST.filter(([t])=>S.sealD||!t.startsWith('Dim. 20, 03')).map(([t,q])=>`<li><time>${t}</time><span>${esc(q)}</span></li>`).join('')}</ul>`;
+  if(tApp==='hist')p=`<h3>Historique de recherche</h3><ul class="hist">${HIST.filter(([t,q,v])=>v||S.sealD||!t.startsWith('Dim. 20, 03')).map(([t,q])=>`<li><time>${t}</time><span>${esc(q)}</span></li>`).join('')}</ul>`;
   if(tApp==='scrab')p=`<h3>Scrabble</h3><p>Dernière partie en ligne : <b>samedi 19 déc., 18:55</b> contre Josiane. Perdue 298 à 312.</p><p>Message de Josiane : « On se revoit ce soir au tournoi, prépare-toi 😏 »</p>`;
   el.innerHTML=`<div class="apps">${apps.map(([k,l,c])=>`<button data-a="${k}" class="${tApp===k?'on':''}"><i style="--c:${c}"></i>${l}</button>`).join('')}</div><div class="pane">${p}</div>`;
 }
